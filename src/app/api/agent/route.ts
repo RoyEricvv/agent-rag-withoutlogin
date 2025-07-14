@@ -1,7 +1,7 @@
 import type { NextRequest } from 'next/server';
 
 export async function GET(request: NextRequest) {
-  const url = '[api]?' +
+  const url = process.env.API + '?' +
               new URL(request.url).searchParams.toString();
   const res = await fetch(url);
   const text = await res.text();

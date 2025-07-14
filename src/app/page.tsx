@@ -12,7 +12,7 @@ export default function Page() {
   const enviar = async (e: FormEvent) => {
     e.preventDefault(); if (!msg) return;
     setLoading(true);
-    const res   = await fetch(`/api/agent?idagente=anon&msg=${encodeURIComponent(msg)}`);
+    const res   = await fetch(`/api/agent?idagente=1234&msg=${encodeURIComponent(msg)}`);
     const texto = await res.text();
     setChat(c => [...c, { de: 'usuario', texto: msg }, { de: 'bot', texto }]);
     setMsg(''); setLoading(false);
@@ -23,14 +23,19 @@ export default function Page() {
       <div className="flex-1 overflow-y-auto space-y-3 pb-4">
         {chat.map((m,i) => (
           <div key={i}
-            className={`p-3 rounded max-w-[70%] ${m.de==='usuario'? 'ml-auto bg-blue-100':'mr-auto bg-gray-100'}`}>
+            className={`p-3 rounded max-w-[70%] text-black whitespace-pre-line ${m.de==='usuario'? 'ml-auto bg-blue-100':'mr-auto bg-green-100'}`}>
             {m.texto}
           </div>
         ))}
+        {loading && (
+          <div className="p-3 rounded max-w-[70%] mr-auto bg-green-100 text-black opacity-70 animate-pulse">
+            <span>Cargando...</span>
+          </div>
+        )}
       </div>
       <form onSubmit={enviar} className="mt-2 flex gap-2">
         <input
-          className="flex-1 rounded border px-3 py-2"
+          className="flex-1 rounded border px-3 py-2 text-blue-600"
           placeholder="Escribe tu mensaje…"
           value={msg}
           onChange={e => setMsg(e.target.value)}
