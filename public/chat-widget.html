@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Widget - Nutrisport</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .chat-bubble {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background-color: #16a34a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .chat-bubble:hover {
+            background-color: #15803d;
+            transform: scale(1.1);
+        }
+        
+        .chat-bubble svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+        
+        .chat-iframe {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 400px;
+            height: 500px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            border: none;
+            z-index: 999;
+            display: none;
+        }
+        
+        .chat-iframe.show {
+            display: block;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1001;
+        }
+        
+        .close-btn:hover {
+            background: #dc2626;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Ejemplo de Integración del Chat Widget</h1>
+        <p>Esta es una página de ejemplo que muestra cómo integrar el chat de Nutrisport en cualquier sitio web.</p>
+        
+        <h2>Características del Widget:</h2>
+        <ul>
+            <li>✅ Burbuja flotante clickeable</li>
+            <li>✅ Iframe responsivo</li>
+            <li>✅ Fácil integración</li>
+            <li>✅ Personalizable</li>
+        </ul>
+        
+        <h2>Instrucciones de Uso:</h2>
+        <ol>
+            <li>Haz clic en el botón verde en la esquina inferior derecha</li>
+            <li>Se abrirá el chat en un iframe</li>
+            <li>Puedes cerrar el chat haciendo clic en la X</li>
+        </ol>
+        
+        <h2>Código de Integración:</h2>
+        <pre><code>
+&lt;!-- Burbuja de chat --&gt;
+&lt;div class="chat-bubble" onclick="toggleChat()"&gt;
+    &lt;svg viewBox="0 0 24 24"&gt;
+        &lt;path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/&gt;
+    &lt;/svg&gt;
+&lt;/div&gt;
+
+&lt;!-- Iframe del chat --&gt;
+&lt;div class="chat-iframe" id="chatIframe"&gt;
+    &lt;button class="close-btn" onclick="toggleChat()"&gt;×&lt;/button&gt;
+    &lt;iframe src="http://localhost:3000/chat" width="100%" height="100%" frameborder="0"&gt;&lt;/iframe&gt;
+&lt;/div&gt;
+        </code></pre>
+    </div>
+
+    <!-- Burbuja de chat -->
+    <div class="chat-bubble" onclick="toggleChat()">
+        <svg viewBox="0 0 24 24">
+            <path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+        </svg>
+    </div>
+
+    <!-- Iframe del chat -->
+    <div class="chat-iframe" id="chatIframe">
+        <button class="close-btn" onclick="toggleChat()">×</button>
+        <iframe src="http://localhost:3000/chat" width="100%" height="100%" frameborder="0"></iframe>
+    </div>
+
+    <script>
+        function toggleChat() {
+            const iframe = document.getElementById('chatIframe');
+            iframe.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>
